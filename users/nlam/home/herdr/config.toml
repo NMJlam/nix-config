@@ -28,6 +28,16 @@ swap_pane_left = []
 swap_pane_down = []
 swap_pane_up = []
 swap_pane_right = []
+# prefix+l is freed for lazygit below.
+focus_pane_right = "prefix+right"
+
+[[keys.command]]
+key = "prefix+l"
+type = "popup"
+command = 'exec lazygit -p "${HERDR_ACTIVE_PANE_CWD:-.}"'
+description = "lazygit"
+width = "90%"
+height = "90%"
 
 # Herdr only splits right/down, so left/up split that way and swap the new pane over.
 [[keys.command]]
