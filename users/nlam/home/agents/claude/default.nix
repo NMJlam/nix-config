@@ -18,6 +18,9 @@ in
   # omp reads this file too.
   home.file.".claude/CLAUDE.md".source = ./CLAUDE.md;
 
+  # pstack's per-role models (/pstack:setup-pstack output). Claude loads every ~/.claude/rules/*.md.
+  home.file.".claude/rules/pstack-models.md".source = ./pstack-models.md;
+
   # Claude Code rewrites its own settings.json (/model, /config), so it can't be a
   # read-only store symlink. Merge ours over it instead: these keys win, the rest survive.
   home.activation.claudeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
