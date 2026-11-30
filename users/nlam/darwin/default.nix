@@ -5,6 +5,7 @@
 {
   imports = [
     ./aerospace
+    ./aside
     ./ghostty
     ./homebrew.nix
     ./jetbrains

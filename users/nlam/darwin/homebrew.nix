@@ -1,5 +1,5 @@
 # Homebrew, only for what nixpkgs can't cover. Apps with their own module
-# (aerospace, ghostty, jetbrains, neru, sketchybar) list their cask there instead.
+# (aerospace, aside, ghostty, jetbrains, neru, sketchybar) list their cask there instead.
 { ... }:
 
 {
