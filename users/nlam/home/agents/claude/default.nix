@@ -14,6 +14,7 @@ let
   statusline = pkgs.writeShellApplication {
     name = "claude-statusline";
     runtimeInputs = [
+      pkgs.git
       pkgs.jq
     ];
     text = builtins.readFile ./statusline.sh;
