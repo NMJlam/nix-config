@@ -1,4 +1,5 @@
-# Skills linked into ~/.claude/skills straight from flake inputs tracking upstream (flake.nix).
+# Skills linked into ~/.claude/skills: upstream ones from flake inputs (flake.nix), plus our own
+# kept as plain directories next to this file (every subdirectory here is a skill).
 { lib, inputs, ... }:
 
 let
@@ -12,9 +13,14 @@ let
     grill-me = "${inputs.mattpocock-skills}/skills/productivity/grill-me";
     grilling = "${inputs.mattpocock-skills}/skills/productivity/grilling";
   };
+
+  # Elephant-Goldfish Model (egm-*) and any other skill we write ourselves.
+  local = lib.mapAttrs (name: _: ./. + "/${name}") (
+    lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./.)
+  );
 in
 {
   home.file = lib.mapAttrs' (
     name: source: lib.nameValuePair ".claude/skills/${name}" { inherit source; }
-  ) skills;
+  ) (skills // local);
 }
