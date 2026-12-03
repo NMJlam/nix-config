@@ -10,6 +10,14 @@
 let
   # Camoufox (Firefox build) is Mac-only: its downloaded binary doesn't run on NixOS.
   settingsFiles = [ ./settings.json ] ++ lib.optional pkgs.stdenv.isDarwin ./settings-darwin.json;
+
+  statusline = pkgs.writeShellApplication {
+    name = "claude-statusline";
+    runtimeInputs = [
+      pkgs.jq
+    ];
+    text = builtins.readFile ./statusline.sh;
+  };
 in
 {
   # Prebuilt by claude-code.cachix.org (modules/nix.nix).
@@ -20,6 +28,9 @@ in
 
   # pstack's per-role models (/pstack:setup-pstack output). Claude loads every ~/.claude/rules/*.md.
   home.file.".claude/rules/pstack-models.md".source = ./pstack-models.md;
+
+  # Run by statusLine in ./settings.json.
+  home.file.".claude/statusline".source = lib.getExe statusline;
 
   # Claude Code rewrites its own settings.json (/model, /config), so it can't be a
   # read-only store symlink. Merge ours over it instead: these keys win, the rest survive.

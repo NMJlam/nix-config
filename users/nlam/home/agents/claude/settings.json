@@ -74,6 +74,10 @@
   },
   "tui": "fullscreen",
   "editorMode": "vim",
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline"
+  },
   "autoCompactEnabled": true,
   "theme": "dark",
   "attribution": {
