@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run by AeroSpace at startup: Ghostty on workspace 1, Aside on workspace B.
+# Run by AeroSpace at startup: Ghostty on workspace T, Aside on workspace B.
 # Windows are found by id and moved explicitly (not relying on focus).
 
 place() {
@@ -20,7 +20,7 @@ place() {
   done
 }
 
-place "Ghostty" 1
+place "Ghostty" T
 place "Aside"   B
 
-aerospace workspace 1
+aerospace workspace T
