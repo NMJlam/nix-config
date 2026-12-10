@@ -33,6 +33,12 @@
     # Decrypts the homelab's committed secrets at activation; values never reach /nix/store.
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Rental tracker source, built in machines/homelab/apps/rentals.nix.
+    rentals = {
+      url = "github:NMJlam/rentals";
+      flake = false;
+    };
   };
 
   outputs =

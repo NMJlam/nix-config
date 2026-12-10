@@ -193,6 +193,22 @@
         "type": "github"
       }
     },
+    "rentals": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796872349,
+        "narHash": "sha256-kuczzb1tV0nsK/gRLc51aqhKC+awC+wMK+2kTSncnBI=",
+        "owner": "NMJlam",
+        "repo": "rentals",
+        "rev": "7ba057c6164e335fb5984bc489ac6fc316a59d36",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NMJlam",
+        "repo": "rentals",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "claude-code": "claude-code",
@@ -204,6 +220,7 @@
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "rentals": "rentals",
         "sops-nix": "sops-nix"
       }
     },
