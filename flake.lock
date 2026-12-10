@@ -196,11 +196,11 @@
     "rentals": {
       "flake": false,
       "locked": {
-        "lastModified": 1796872349,
-        "narHash": "sha256-kuczzb1tV0nsK/gRLc51aqhKC+awC+wMK+2kTSncnBI=",
+        "lastModified": 1796872916,
+        "narHash": "sha256-vtGIEzmdFrs9usrkMxZESEP45jqQB8NF6YbzjooiXY0=",
         "owner": "NMJlam",
         "repo": "rentals",
-        "rev": "7ba057c6164e335fb5984bc489ac6fc316a59d36",
+        "rev": "791f7ea32d9d6edbd031040a3601fea6800bd44b",
         "type": "github"
       },
       "original": {

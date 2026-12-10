@@ -47,6 +47,7 @@ in
     wants = [ "network-online.target" ];
     serviceConfig = {
       Type = "oneshot";
+      TimeoutStartSec = "10min"; # a hung request would otherwise block every later run
       User = "rentals";
       StateDirectory = "rentals";
       ExecStart = "${fetch}/bin/rentals ${db}";
