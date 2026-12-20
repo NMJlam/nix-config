@@ -38,6 +38,15 @@ description = "lazygit"
 width = "90%"
 height = "90%"
 
+# Throwaway shell in the active pane's directory; q in vi normal mode closes it (readline.nix).
+[[keys.command]]
+key = "prefix+ctrl+t"
+type = "popup"
+command = 'cd "${HERDR_ACTIVE_PANE_CWD:-.}" && HERDR_POPUP=1 exec "$SHELL" -l'
+description = "popup shell"
+width = "80%"
+height = "80%"
+
 # Herdr only splits right/down, so left/up split that way and swap the new pane over.
 [[keys.command]]
 key = "ctrl+shift+h"

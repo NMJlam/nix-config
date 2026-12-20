@@ -6,6 +6,9 @@
   # shape (claude); PS0 prints before each command runs, so reset to a block there.
   programs.bash.initExtra = ''
     PS0+='\e[2 q'
+
+    # Herdr popup shell (herdr/config.toml): q in normal mode closes it, like lazygit.
+    [[ -n $HERDR_POPUP ]] && bind -m vi-command -x '"q": exit'
   '';
 
   programs.readline = {
