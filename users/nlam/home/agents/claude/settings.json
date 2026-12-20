@@ -32,8 +32,7 @@
     }
   },
   "env": {
-    "PONYTAIL_DEFAULT_MODE": "off",
-    "CLAUDE_CODE_NATIVE_CURSOR": "1"
+    "PONYTAIL_DEFAULT_MODE": "off"
   },
   "permissions": {
     "deny": [

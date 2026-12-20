@@ -2,6 +2,12 @@
 { ... }:
 
 {
+  # The insert-mode bar would otherwise leak into commands that don't set a cursor
+  # shape (claude); PS0 prints before each command runs, so reset to a block there.
+  programs.bash.initExtra = ''
+    PS0+='\e[2 q'
+  '';
+
   programs.readline = {
     enable = true;
     variables = {
